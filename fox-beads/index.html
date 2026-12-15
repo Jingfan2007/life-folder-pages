@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf8f3">
+<title>草莓秋日阳光跟拼</title>
+<style>
+:root{--paper:#faf8f3;--ink:#223b38;--green:#0e665d;--muted:#526961;--line:#d9e0da;--foam:#e3f0e9}
+*{box-sizing:border-box}body{font-family:"Avenir Next","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--paper);color:var(--ink);margin:0 auto;max-width:1170px;padding:18px 26px 32px}
+svg{display:block;width:100%;height:auto}button,input,select{font:inherit;color:inherit;touch-action:manipulation}button,select{background:#fff;border:1px solid var(--line);font-weight:600;cursor:pointer;border-radius:10px;min-height:38px;padding:6px 12px;font-size:14px}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c26245;outline-offset:2px}
+button[aria-pressed=true],.on{background:var(--green);border-color:var(--green);color:white}
+nav,header,.controls,.tools,.rowbar,.head,.brand,.scale,.options,.tagline,.btm,footer,.base,.custom{display:flex;align-items:center;gap:8px}
+header{padding:4px 0 17px;justify-content:space-between;border-bottom:1px solid #bacac2}
+.brand{font-size:17px;font-weight:800;letter-spacing:2px;white-space:nowrap}
+.brand svg{width:26px}nav{gap:4px}nav button{border:0;background:none;white-space:nowrap;font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:30px;row-gap:15px;margin-top:19px;align-items:start}
+.head{justify-content:space-between;grid-column:1;min-height:72px}
+h1,p,h2{margin:0}h1{font-size:27px;letter-spacing:-.5px;margin-bottom:6px}p{color:var(--muted);line-height:1.55;font-size:14px}
+#spec{font-weight:600;font-size:15px}#miniart{display:none}#miniart svg{max-height:68px;width:96px;filter:drop-shadow(0 2px 1px #3a180e14)}
+.options{align-items:flex-start;justify-content:flex-end}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}
+.board{grid-column:1;padding:15px 17px}
+.aside{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;gap:17px}
+.sample{background:radial-gradient(ellipse at 30% 10%,#fff1db,#f4dec4);padding:19px 30px;border-radius:15px;min-height:184px;display:grid;place-items:center}
+.sample svg{max-height:183px;filter:drop-shadow(0 3px 2px #341e1020) drop-shadow(3px 7px 6px #351e1215)}
+.sample.cool{background:radial-gradient(ellipse at 30% 10%,#eef5ea,#d1e7df)}
+#grid text,#grid line{pointer-events:none}#grid{padding:0 0 1px;overflow-x:auto;overscroll-behavior-x:contain}
+#grid svg{margin:auto;cursor:pointer;touch-action:pan-x pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.tools{justify-content:space-between;margin-bottom:11px;gap:6px}
+.controls,.scale{gap:5px}.tools button,.rowbar button{font-size:13px;min-height:35px;padding:5px 10px}
+.scale button{font-size:18px;line-height:1;min-width:36px}.scale button#zoomReset{min-width:47px;font-size:13px}
+.rowbar{padding-top:12px;justify-content:space-between;border-top:1px solid var(--line);margin-top:12px}
+.rowbar strong{font-size:14px;white-space:nowrap}
+#runs{line-height:1.85;display:flex;flex-wrap:wrap;gap:5px 12px;margin:10px 0 1px;font-size:13px;color:var(--muted)}
+#runs span{display:flex;align-items:center;gap:5px}
+#runs b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.dot{border-radius:50%;display:inline-block;width:15px;height:15px;border:1px solid #0002}
+h2{font-size:16px}
+.btm{justify-content:space-between;margin-bottom:10px}
+.btm button,.textbutton{border:0;background:transparent;color:var(--green);padding:0 4px;min-height:30px;font-size:13px}
+#palette{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#palette button{display:flex;gap:8px;align-items:center;text-align:left;line-height:1.4;padding:8px;min-height:54px;font-size:14px}
+#palette svg{width:26px;flex-shrink:0}
+#palette small{font-size:12px;font-weight:500;display:block;color:var(--muted)}
+#palette button[aria-pressed=true] small{color:inherit}
+.aside p{margin-top:12px}.aside .note{padding:0 2px}.note p{margin:0}
+#opt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+#opt button{font-size:13px;min-height:34px}
+#opt[hidden],#words[hidden]{display:none}
+#words{grid-column:1;margin-bottom:-2px}
+.custom{gap:5px;flex-wrap:wrap}.custom button{font-size:14px;padding:4px 10px;min-height:36px}
+input{padding:6px 9px;width:145px;border-radius:8px;border:1px solid #a3bdb8;min-height:36px;background:white}
+#msg{font-size:13px;margin-top:6px}
+footer{justify-content:space-between;color:var(--muted);font-size:12px;padding:17px 0 3px;margin-top:18px;border-top:1px solid #bfcec6}footer a{color:inherit}
+#doneBox{display:flex;align-items:center;font-size:13px;font-weight:600;gap:9px}
+progress{height:6px;width:110px;accent-color:var(--green);border:none}
+progress::-webkit-progress-bar{background:#e1eae4;border-radius:4px}progress::-webkit-progress-value{background:var(--green);border-radius:4px}
+#doneBox .textbutton{margin-left:auto;color:#92614c}
+#helper{padding:4px 2px;grid-column:1}
+#printinfo{display:none}
+@media(max-width:920px){
+body{max-width:740px;padding:15px 16px}
+.layout{display:flex;flex-direction:column;align-items:stretch;gap:13px;margin-top:11px}
+#miniart{display:block}.sample{display:none}.aside{gap:13px}
+#palette{grid-template-columns:repeat(3,1fr)}
+.board{padding:12px}
+}
+@media(max-width:620px){
+body{padding:12px 11px 16px}
+header{flex-wrap:wrap;padding-bottom:8px;gap:9px}
+nav{width:100%;justify-content:space-between;gap:3px}nav button{font-size:14px;padding:6px 9px;min-height:36px}
+.brand{font-size:14px;letter-spacing:2px}.brand svg{width:20px}
+h1{font-size:22px;margin-bottom:3px}
+#spec{font-size:13px}.head{min-height:54px}
+#miniart svg{width:82px;max-height:60px}
+.board{padding:10px 6px}.tools{margin:0 3px 6px}
+.tools button,.rowbar button{padding:5px 7px;font-size:12px}
+.scale button{font-size:17px;min-width:30px}.scale button#zoomReset{min-width:41px;font-size:12px}
+.rowbar{margin:6px 3px 0;padding-top:9px;gap:4px}
+.rowbar strong{font-size:13px}.rowbar .controls{gap:3px}
+#runs{margin:8px 4px 0;line-height:1.6}
+#palette{grid-template-columns:repeat(3,1fr);gap:5px}
+#palette button{padding:6px 4px;gap:4px;font-size:12px;min-height:46px}
+#palette svg{width:20px}
+#palette small{font-size:11px}.panel:not(.board){padding:10px}.aside p{font-size:13px}.layout{gap:9px}
+footer{flex-wrap:wrap}
+}
+@media(max-width:365px){.tools button,.rowbar button{padding:4px}.scale button{min-width:26px}nav button{padding:5px 6px}#palette{grid-template-columns:1fr 1fr}}
+@media print{
+@page{size:portrait;margin:12mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body,.panel{padding:0;background:#fff;border:none}
+header,footer,.aside,.rowbar,.tools,#runs,#helper,#words,#opt,#grid{display:none!important}
+.layout,.board{display:block;margin:0}
+.head{margin-bottom:8mm}#miniart{display:block}#printinfo{display:block;text-align:center;font-size:11pt;line-height:1.8}
+#printinfo svg{max-height:179mm;margin:auto}
+}
+
+#sample{background:#e2ecee;padding:16px}
+#sample svg{max-height:210px;filter:none}
+#miniart{background:#e2ecee;border-radius:8px;padding:6px}
+#miniart svg{width:103px;max-height:83px;filter:none}
+#grid{max-height:min(77vh,890px);overflow:auto}
+#grid svg{touch-action:pan-x pan-y pinch-zoom}
+#choose{max-width:100%;padding-right:8px;min-height:39px;font-size:15px}
+#tip{font-size:14px}
+#title{font-size:24px}
+@media(max-width:620px){#choose{width:100%}#title{font-size:20px}#opt{gap:3px}#opt button{padding:4px 7px;font-size:12px}#grid{max-height:58vh}}
+@media print{#printinfo svg{max-height:172mm}#opt,#grid{display:none}#printinfo{font-size:9pt}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span id="icon"></span> 三只小狐　/　2,121 颗</div><select id="choose" aria-label="切换图纸"></select></header>
+<div class="layout">
+<div class="head"><div><h1 id="title"></h1><p id="spec"></p><div id="opt"></div></div><div id="miniart"></div></div>
+<main class="panel board">
+<div class="tools">
+<div class="controls"><button id="codes" aria-pressed="true">色号</button><button id="flip" aria-pressed="false">左右翻转</button><button id="all">看全图</button></div>
+<div class="scale"><button id="out" aria-label="缩小">−</button><button id="zoomReset">100%</button><button id="in" aria-label="放大">+</button></div>
+</div>
+<div id="grid"></div><div id="printinfo"></div>
+<div class="rowbar">
+<strong id="status" aria-live="polite"></strong>
+<div class="controls"><button id="prev">上一行</button><button id="mark" class="on">开始跟拼</button><button id="next">下一行</button></div>
+</div>
+<div id="runs"></div>
+</main>
+<aside class="aside">
+<div id="sample" class="sample"></div>
+<div class="panel">
+<div class="btm"><h2>拿豆清单</h2><button id="unfocus">显示全部颜色</button></div>
+<div id="palette"></div><p id="tip"></p>
+</div>
+<div class="note"><p>每格放一颗，圆点留空。点色块单看一种颜色，点某行可逐行拼。每五格有一道粗线。</p></div>
+</aside>
+<div id="helper"><div id="doneBox"><progress id="progress" value="0" max="1"></progress><span id="count"></span><button class="textbutton" id="reset">重置进度</button></div></div>
+</div>
+<footer><span>按店内实物挑近似色　·　<a href="https://pindoapp.com/mard-colors" target="_blank" rel="noreferrer">参考 PinDo 的 MARD 221 色卡 ↗</a></span><button class="textbutton" id="print">打印这张图</button></footer>
+<script>
+const C={"Ѐ":["H7","黑色","#100d0e"],"Ё":["H6","炭黑","#302c2d"],"Ђ":["H5","深灰","#49464c"],"Ѓ":["H4","中灰","#89858c"],"Є":["H3","浅灰","#b6b1ba"],"Ѕ":["H2","纯白","#ffffff"],"І":["H12","奶油白","#fff5ed"],"Ї":["H13","对照色卡","#f5ecd2"],"Ј":["H19","对照色卡","#f6efe2"],"Љ":["H21","对照色卡","#fffbe1"],"Њ":["H22","对照色卡","#cacad4"],"Ћ":["H23","对照色卡","#9a9d94"],"Ќ":["M12","对照色卡","#644749"],"Ѝ":["M7","灰褐","#b4a497"],"Ў":["M4","浅米","#e3d2bc"],"Џ":["M9","浅棕","#a58767"],"А":["M13","对照色卡","#d19066"],"Б":["M14","砖粉","#c77362"],"В":["M6","对照色卡","#b0a782"],"Г":["M3","对照色卡","#697d80"],"Д":["M15","对照色卡","#757d78"],"Е":["G1","米杏","#ffe4d3"],"Ж":["G2","蜜桃","#fcc6ac"],"З":["G3","对照色卡","#f1c4a5"],"И":["G4","暖杏","#dcb387"],"Й":["G5","对照色卡","#e7b34e"],"К":["G6","金色","#e3a014"],"Л":["G7","栗棕","#985c3a"],"М":["G8","可可","#713d2f"],"Н":["G9","浅杏","#e4b685"],"О":["G10","赭黄","#da8c42"],"П":["G12","对照色卡","#fec993"],"Р":["G13","焦糖棕","#b2714b"],"С":["G14","对照色卡","#8b684c"],"Т":["G16","浅肤色","#f2d8c1"],"У":["G17","深棕","#77544e"],"Ф":["G19","橘棕","#dd7d41"],"Х":["G20","棕红","#a5452f"],"Ц":["G21","棕色","#b38561"],"Ч":["F9","玫瑰粉","#e0677a"],"Ш":["F1","珊瑚粉","#fe9381"],"Щ":["F2","对照色卡","#f63d4b"],"Ъ":["F3","橙红","#ee4e3e"],"Ы":["F5","对照色卡","#e10328"],"Ь":["F6","对照色卡","#913635"],"Э":["F7","对照色卡","#911932"],"Ю":["F8","绛红","#bb0126"],"Я":["F10","红棕","#874628"],"а":["F11","深红棕","#592323"],"б":["F13","朱红","#f3536b"],"в":["F15","正红","#d50527"],"г":["F18","对照色卡","#d07f4a"],"д":["F20","对照色卡","#c69495"],"е":["F23","红粉","#ed806c"],"ж":["A2","对照色卡","#fcfed6"],"з":["A5","金黄","#f0d83a"],"и":["A6","金橙","#fda951"],"й":["A7","橘色","#fa8c4f"],"к":["A9","对照色卡","#f79d5f"],"л":["A10","橙色","#f47e38"],"м":["A11","蜜黄","#fedb99"],"н":["A13","对照色卡","#fec667"],"о":["A16","柠黄","#feff97"],"п":["A17","淡黄","#fde173"],"р":["A18","杏橙","#febe7d"],"с":["A19","对照色卡","#fd7c72"],"т":["A20","对照色卡","#ffd568"],"у":["A21","对照色卡","#ffe395"],"ф":["A22","嫩黄","#f4f57d"],"х":["A23","对照色卡","#e6c9b7"],"ц":["A25","对照色卡","#ffd67d"],"ч":["A26","琥珀黄","#ffc830"],"ш":["D25","蓝紫","#4950c2"],"щ":["B17","嫩绿","#9eb33e"],"ъ":["B18","对照色卡","#e6ed4f"],"ы":["F14","浅粉","#fcadb2"],"ь":["B9","深绿","#196b47"],"э":["B22","对照色卡","#0a4241"],"ю":["B23","墨绿","#343b1a"],"я":["B26","橄榄色","#907c35"],"ѐ":["B32","对照色卡","#92ad60"],"ё":["C6","天蓝","#54a7e9"],"ђ":["C7","碧蓝","#3977ca"],"ѓ":["C11","对照色卡","#2aded3"],"є":["C12","藏青","#1e334e"],"ѕ":["C16","宝蓝","#1858a2"],"і":["C17","对照色卡","#02d1f3"],"ї":["C27","雾蓝","#d0def9"],"ј":["D16","灰蓝白","#e2e4f0"],"љ":["D17","对照色卡","#c7d3f9"],"њ":["D21","对照色卡","#940595"],"ћ":["D22","深紫","#38389a"],"ќ":["E11","对照色卡","#f7dad4"],"ѝ":["E16","对照色卡","#fbf4ec"],"ў":["E24","对照色卡","#debee5"]},ink={"Ѐ":"#fff","Ё":"#fff","Ђ":"#fff","Ѓ":"#fff","Є":"#26211e","Ѕ":"#26211e","І":"#26211e","Ї":"#26211e","Ј":"#26211e","Љ":"#26211e","Њ":"#26211e","Ћ":"#26211e","Ќ":"#fff","Ѝ":"#26211e","Ў":"#26211e","Џ":"#26211e","А":"#26211e","Б":"#fff","В":"#26211e","Г":"#fff","Д":"#fff","Е":"#26211e","Ж":"#26211e","З":"#26211e","И":"#26211e","Й":"#26211e","К":"#26211e","Л":"#fff","М":"#fff","Н":"#26211e","О":"#26211e","П":"#26211e","Р":"#fff","С":"#fff","Т":"#26211e","У":"#fff","Ф":"#26211e","Х":"#fff","Ц":"#26211e","Ч":"#26211e","Ш":"#26211e","Щ":"#fff","Ъ":"#fff","Ы":"#fff","Ь":"#fff","Э":"#fff","Ю":"#fff","Я":"#fff","а":"#fff","б":"#fff","в":"#fff","г":"#26211e","д":"#26211e","е":"#26211e","ж":"#26211e","з":"#26211e","и":"#26211e","й":"#26211e","к":"#26211e","л":"#26211e","м":"#26211e","н":"#26211e","о":"#26211e","п":"#26211e","р":"#26211e","с":"#26211e","т":"#26211e","у":"#26211e","ф":"#26211e","х":"#26211e","ц":"#26211e","ч":"#26211e","ш":"#fff","щ":"#26211e","ъ":"#26211e","ы":"#26211e","ь":"#fff","э":"#fff","ю":"#fff","я":"#fff","ѐ":"#26211e","ё":"#26211e","ђ":"#fff","ѓ":"#26211e","є":"#fff","ѕ":"#fff","і":"#26211e","ї":"#26211e","ј":"#26211e","љ":"#26211e","њ":"#fff","ћ":"#fff","ќ":"#26211e","ѝ":"#26211e","ў":"#26211e"},designs=[{"id":"berry","title":"草莓小狐","note":"注意奶油白的脸颊和草莓上的两点高光也要放豆。　接下来是秋日小狐 48 格版，最后是阳光小狐。","source":"像素稿转绘 · IMG_1430","group":2,"options":[{"q":["...л.......л...","..лЦл.....лЦл..","..лЦЦл...лЦЦл..","..лЦЦЦл.лЦЦЦл..",".ллллллллллллл.",".ллллллллллллл.",".ллллМлллМлллл.",".лІІІМлМлМІІІл.","ІІЧЧЧІІІІІЧЧЧІІ","ІІІІІІІІІІІІІІІ",".ІІІІІІІІІІІІІ.","..ІІІІІІІІІІІ..","....ЪЪщщщЪЪ....","...ЪІЪЪщЪЪЪЪ...","..ЪІЪЪЪЪЪЪЪЪЪ..","..МЪЪЪЪЪЪЪЪЪМ..","...ММЪЪЪЪЪММ...","....ЪМЪЪЪМЪ....",".....ЪЪЪЪЪ.....","......ЪЪЪ......"],"w":15,"h":20,"n":194,"m":{"H12":56,"A10":55,"F3":48,"G8":13,"G21":12,"F9":6,"B17":4}}]},{"id":"A","title":"秋日小狐 · 48 格版","source":"参考原图　豆屿日记 · IMG_1437","note":"50 × 50 板上，图纸左上角对准第 2 行第 3 列。按行拼到第 31 行，约完成一半。下一只阳光小狐也用 F13、F11、A7、F8，可以先留着这四盒。","group":0,"options":[{"q":["...........................аа................","...........................аМа...............","..........................ааММа..............","..........................ааММб..............",".....................аа...аММбЕ..............","....................аМааа.аМббба.............","....................аМаййааМббйЕаа...........","....................аМаМЕЕйабббаййа..........","....................аМааЕЕййаайййййа......аа.","...................аМММаррЕййййййййййа.аайааа","...................аМбММарЕббййййаайййаййЕЕЕа","...................абббМарЕбййййЮаааййййрЕЕЕа","...................аббббМарбййййаЕаааййЕЕЕЕа.","....................абббббрйййййаЕЕраййЕЕЕЕа.","....................аббббЮЮйййййййййййЕЕЕЕра.",".....................абббЮйййййбйййййЕЕЕЕра..",".....................аббЮЮййййййЕЕЕЕЕЕЕЕрМ...","......................аЮЮаййййййЕЕЕЕЕЕЕра....","......................абЮайббййЕЕЕЕЕЕрра.....","......................ааЮйбббйЕрЕЕрЕрра......","......................ааЮабббЕЕрЕррЕрра......","....ааааа..............аЮаМббббррррррЕаа.....","....аЕЕЕЕаа.............ааММббббррррЕрЕра....","....арЕЕЕЕЕа.............аЮЮЮбббрррЕЕрЕМа....","....аррЕЕЕЕЕа...........аббЮбббйййЕЕЕЕЕЕЕ....","....аррЕЕЕЕЕЕра.......ааббббййййййЕЕЕЕЕЕа....","...арррЕЕЕЕЕЕЕЕа....ааййббббййййййЕЕЕЕЕЕЕа...","...аррЕЕЕЕЕЕЕЕЕа...аййббйбббйййййЕЕЕЕЕЕЕЕа...","...аррЕрЕЕЕЕрррра..аабббййбйййййййЕЕЕЕррЕЕа..","..арбрррЕрЕррррра..айбййййбббййййрЕЕЕЕЕррЕа..",".абрбррЕЕрйрррйра.айббййййббйййййрЕЕрЕЕрааа..",".аббррйрррййййййаайбййййййбйбйййййрррррраа...",".абййййррбйййййббббйййййббйЮбббйййррйраа.....","аббййййрбббйййбЮаббййййббааЮбббййййрйМаа.....","абббййййббббйбЮаббййййббййййаббййбйййба......","аббббйййббббббЮаббйбййййййййаббйббййбба......","ааЮбббйййббббЮЮбббббйййбййййЕабббММбба.......",".аЮбббйбййббЮЮабббббййббббййЕаЮМММббба.......",".аЮЮббббййббЮЮаабббййбббббйййЕаМММббаа.......",".аЮЮЮбббббЮбЮЮаббббййбббббйбйЕаМММЮаМа.......",".абЮбббббЮЮЮЮЮабббббббббббйбррММММааМа.......",".аббЮбЮбббЮЮЮЮаЮбббббЮббббббррМаММааМа.......","..аббЮбЮЮЮЮЮЮЮЮЮЮЮбЮЮЮббЮббррММаММаааМаа.....","...аббЮЮЮЮЮЮЮЮаЮЮЮЮЮЮббЮЮбрраааааММааМММа....","....аЮЮЮЮЮаЮаааЮЮЮЮЮЮЮЮЮЮЮааааМаааМаМабаб....",".....ааЮЮЮЮЮаааЮаЮЮЮЮЮбЮЮЮаааааааабабаааа....",".......аЮЮаЮаааааЮЮЮЮбббЮааааЮа.аабаба.......","........ааааа.....ааааааааааааа...ааа........"],"w":45,"h":48,"n":1280,"m":{"F13":280,"F11":277,"A7":264,"G1":163,"F8":125,"A18":109,"G8":62}}]},{"id":"sun","title":"阳光小狐","note":"白底留空，从第 3 行开始有豆子。沿用秋日的 F13、F11、A7、F8，另取 F15、F1、A11、A22、H7。","source":"读格简色 · IMG_1433 · 惊！好像和谁重名了","group":2,"options":[{"q":["....................................","....................................","............................аа......","...........................аааа.....","..............аа..........ааайа.....","..............аааб........авммба....","..............аШШабб.....ЮббммйЮ....","..............аШШаабб.ЮЮЮббйффйв....","..............ЮШШШаббЮббйфмбффйб....","..............ЮШШШШввббббббййффй....","..............ЮШШбвввввбббббййфй....","..............ЮШбввббввбббббббйб....","...............Швввбвввббббббббйб...","...Шйй.........ввввввввббббббббйб...","...Шммйй.......ввввввбаббббббаббйб..","...Шммммй.....Юввввввааббббббабййб..","...бмммммй....вввввббаабШбвааййффб..","..ббШмммммй...вввШШШбШШШШШШЀафффй...","..ббШмммммй....ШШШШШШШШШШШШШфффй....","..ббШммбмбб.....ЮШШШШШШШШШйфффб.....","..бббШмббббв.....аЮввШШШШйййб.......",".ЮбЮбббббббв...ааввввШШШШШффб.......",".ЮЮЮЮЮбббббв..аЮвЮввбШШШШммффб......",".аЮЮЮЮбббббвааЮЮЮЮввШШШйммммфб......",".аЮЮЮЮЮвбвваЮЮЮЮЮввввШйфммффй.......",".аЮЮЮЮЮвЮваЮЮЮЮЮввввввШШмммфй.......","..ааЮЮЮЮЮаЮЮЮЮЮЮвввввввШффмфб.......","..ааЮЮЮЮЮаЮЮЮЮЮЮавЮввввШШфба........","....аЮЮЮЮаЮЮЮЮЮЮЮаЮвввабйвба........",".....ааЮЮаЮЮЮЮЮЮЮаЮаввававба........",".......аааЮЮЮЮЮЮЮаЮааааваааа........",".........ааЮЮЮЮаааЮааааааааа........","...........аааааааЀааааааааа........","............аааааЀЀ.Ѐаа..аа.........","....................................","...................................."],"w":36,"h":36,"n":647,"m":{"F13":129,"F11":116,"F8":109,"F15":99,"F1":76,"A11":42,"A7":39,"A22":32,"H7":5}}]}];
+function stats(rows){
+ const m={}
+ for(const c of rows.join(''))if(c!=='.')m[c]=(m[c]||0)+1
+ return {w:rows[0].length,h:rows.length,n:Object.values(m).reduce((a,b)=>a+b,0),m,keys:Object.keys(C).filter(k=>m[k])}
+}
+function grid(rows,{labels=true, focus='',row=-1,done=[],gap=-1}={}){
+ const {w,h}=stats(rows),s=32,p=34,dx=w*s,dy=h*s
+ let t='<svg xmlns="http://www.w3.org/2000/svg" aria-label="'+w+' 列 '+h+' 行拼豆图" viewBox="0 0 '+(dx+p*2)+' '+(dy+p*2)+'" font-family="Arial, sans-serif" text-anchor="middle" font-weight="bold">'
+ const rect=(x,y,width,height,fill,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" fill="'+fill+'" '+extra+'/>'
+ const line=(x1,y1,x2,y2,dark)=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+(dark?'#897363':'#a4a8a8')+'" stroke-opacity=".72" stroke-width="'+(dark?1.95:0.8)+'"/>'
+ const text=(x,y,str,col,size=17)=>'<text x="'+x+'" y="'+(y+.35*size)+'" fill="'+col+'" font-size="'+size+'">'+str+'</text>'
+ t+='<g transform="translate('+p+' '+p+')">'+rect(0,0,dx,dy,'#f0f5f4')
+ if(gap>=0)t+=rect(gap*s,0,s,dy,'#cce6e1')
+ rows.forEach((l,i)=>{
+ t+='<g data-row="'+i+'">'
+ if(done.includes(i))t+=rect(-32,i*s+2,29,28,'#ceeae0','rx="6"')
+ for(let j=0;j<w;j++){
+ const a=l[j],x=s*j,y=s*i,dim=(focus&&focus!==a)||(row!==-1&&row!==i)
+ if(a==='.')t+='<circle cx="'+(x+16)+'" cy="'+(y+16)+'" r="2" fill="#aec3c0"/>'
+ else {
+ const [code,name,hex]=C[a]
+ t+='<g opacity="'+(dim?.18:1)+'">'+rect(x,y,s,s,hex)
+ if(labels)t+=text(x+16,y+16,code,ink[a],code.length===2?15.7:13.7)
+ t+='</g>'
+ }
+ }
+ let col=i===row?'#c34331':(i+1)%5===0?'#006e62':'#5e726e'
+ t+=text(-18,i*s+16,done.includes(i)?'✓':i+1,col)+text(dx+18,i*s+16,i+1,col)+'</g>'
+ })
+ for(let i=0;i<=h;i++)t+=line(0,i*s,dx,i*s,i===h||i%5===0)
+ for(let j=0;j<=w;j++){
+ t+=line(j*s,0,j*s,dy,j===w||j%5===0)
+ if(j<w){
+ const col=(j+1)%5===0?'#006e62':'#5e726e'
+ t+=text(j*s+16,-16,j+1,col)+text(j*s+16,dy+16,j+1,col)
+ }
+ }
+ if(row>=0)t+=rect(-1,row*s-1,dx+2,s+2,'none','stroke="#d34b2c" stroke-width="3.5"')
+ return t+'</g></svg>'
+}
+function bead(rows,mode='bead'){
+ const w=rows[0].length,h=rows.length
+ let t='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(w*20)+' '+(h*20)+'">'
+ rows.forEach((l,i)=>[...l].forEach((c,j)=>{
+ if(c==='.')return
+ const x=j*20,y=i*20,hex=C[c][2]
+ if(mode==='bead'){
+ t+='<g transform="translate('+(x+10)+' '+(y+10)+')"><circle r="9.85" cy=".48" fill="#372820" fill-opacity=".32"/><circle r="9.68" cy="-.17" fill="'+hex+'"/><path d="M-7 -4 Q0 -12 7 -4" fill="none" stroke="#fff" stroke-width="1.28" opacity=".35"/><circle r="3.25" fill="#1e1511" opacity=".53"/><path d="M-3 1.9 Q0 5 3 1.9" fill="none" stroke="#fff" stroke-width="1.12" opacity=".58"/></g>'
+ } else t+='<rect x="'+x+'" y="'+y+'" width="20.1" height="20.1" fill="'+hex+'"/>'
+ }))
+ return t+'</svg>'
+}
+
+const desc=rows=>{const q=stats(rows);return q.w+' × '+q.h+' 格　'+q.keys.length+' 色　'+q.n+' 颗'}
+
+const $=id=>document.getElementById(id)
+
+let active=0,tone=0,flip=false,labels=true,zoom=1,chosen='',current=-1,rows,measure,done=[],session={}
+function key(){return ['fox-autumn-trio-v1',active,tone,flip].join('_')}
+function remember(){session[key()]=done.slice();try{localStorage.setItem(key(),JSON.stringify(done))}catch{}}
+function restore(){
+ try{done=JSON.parse(localStorage.getItem(key())||'null')||session[key()]||[]}catch{done=session[key()]||[]}
+ if(!Array.isArray(done))done=[]
+ done=[...new Set(done.filter(i=>Number.isInteger(i)&&i>=0&&i<rows.length))]
+}
+function button(name,idx,sel){
+ return '<button type="button" data-id="'+idx+'" aria-pressed="'+sel+'">'+name+'</button>'
+}
+function tabs(id,callback){
+ $(id).addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)callback(b.dataset.id)})
+}
+
+$('choose').innerHTML=designs.map((d,i)=>'<option value="'+i+'">'+(i+1)+'　'+d.title+'　'+d.options[0].n+' 颗'+'</option>').join('')
+$('choose').onchange=()=>{active=+$('choose').value;tone=0;flip=false;view()}
+$('icon').innerHTML=bead(['.аа.аа.','ааааааа','ааааааа','.ааааа.','..ааа..','...а...'].map(l=>l.replaceAll('а','б')),'flat')
+function view(){
+ current=-1;chosen='';zoom=1
+ let d=designs[active],opt=d.options[tone]
+ $('choose').value=active
+ $('title').textContent=d.title
+ $('opt').hidden=d.options.length<2
+ $('opt').innerHTML=d.options.map((p,i)=>button((d.id==='trio'?p.h+' 格 · ':'')+Object.keys(p.m).length+' 色',i,i===tone)).join('')
+ rows=opt.q
+ if(flip)rows=rows.map(l=>[...l].reverse().join(''))
+ $('tip').textContent=(opt.note||d.note)+'　'+d.source
+ $('spec').textContent=desc(rows)+(flip?'　·　已翻转':'')
+ measure=stats(rows)
+ measure.keys.sort((a,b)=>measure.m[b]-measure.m[a])
+ $('miniart').innerHTML=bead(rows,'flat')
+ $('sample').innerHTML=bead(rows,'flat')
+ $('printinfo').innerHTML=grid(rows)+measure.keys.map(k=>'<span style="display:inline-block;margin:0 6px">'+C[k][0]+' × '+measure.m[k]+'</span>').join('')+'<br>一格一颗，圆点留空。MARD 221 参考色号。'+d.source
+ restore();render();$('grid').scrollTop=0;$('grid').scrollLeft=0
+}
+function segment(row){
+ let start=0,items=[]
+ for(let i=1;i<=row.length;i++)if(row[i]!==row[start]){
+ let c=row[start]
+ if(c!=='.'&&(!chosen||chosen===c)){
+ const [code,name,hex]=C[c]
+ items.push('<span><b>'+(i-start===1?i:(start+1)+'–'+i)+' 列</b><i class="dot" style="background:'+hex+'"></i>'+code+' × '+(i-start)+'</span>')
+ }
+ start=i
+ }
+ return items.join('')||(chosen?'这行没有 '+C[chosen][0]+'，可以跳过。':'整行留空。')
+}
+function render(){
+ const {h,w,n,m,keys}=measure
+ const fraction=done.reduce((sum,i)=>sum+stats([rows[i]]).n,0)
+ const list=keys.map(k=>{
+ const [code,name]=C[k]
+ return button(bead([k])+'<span>'+code+' × '+m[k]+'<small>'+name+'</small></span>',k,chosen===k)
+ })
+ $('palette').innerHTML=list.join('')
+ $('grid').innerHTML=grid(rows,{labels,focus:chosen,row:current,done})
+ let width=w>=22?760:w>=17?600:460
+ $('grid').firstElementChild.style.width='min('+(zoom*100)+'%,'+Math.round(width*zoom)+'px)'
+
+ if(current>=0){
+ const el=$('grid'),unit=el.firstElementChild.getBoundingClientRect().height/(measure.h*32+68)
+ const pos=(34+32*current)*unit
+ if(pos<el.scrollTop||pos+32*unit>el.scrollTop+el.clientHeight)el.scrollTop=Math.max(0,pos-el.clientHeight*.4)
+ }
+ $('out').disabled=zoom<=1;$('in').disabled=zoom>=5
+ $('zoomReset').textContent=Math.round(zoom*100)+'%'
+ $('codes').setAttribute('aria-pressed',labels)
+ $('flip').setAttribute('aria-pressed',flip)
+ $('status').textContent=current===-1?(chosen?C[chosen][0]+' · '+m[chosen]+' 颗':(done.length===h?'全部完成！':'共 '+h+' 行')):'第 '+(current+1)+' / '+h+' 行'
+ $('prev').disabled=current<1;$('next').disabled=current===h-1
+ $('mark').textContent=chosen&&current>=0?'本行全色':current===-1?(done.length===h?'查看进度':done.length?'继续跟拼':'开始跟拼'):done.includes(current)?'撤销本行':'本行完成'
+ $('runs').innerHTML=current<0?(chosen?'只显示 '+C[chosen][1]+'，再点一次色块恢复。':'点一行就能看这一行的列号和豆数。'):segment(rows[current])
+ $('count').textContent=done.length+' / '+h+' 行　'+fraction+' / '+n+' 颗'
+ $('progress').max=n;$('progress').value=fraction
+ $('reset').disabled=!done.length
+}
+tabs('opt',i=>{tone=+i;view()})
+tabs('palette',k=>{chosen=k===chosen?'':k;render()})
+$('codes').onclick=()=>{labels=!labels;render()}
+$('flip').onclick=()=>{flip=!flip;view()}
+$('grid').onclick=e=>{const box=$('grid').firstElementChild.getBoundingClientRect(),i=Math.floor(((e.clientY-box.top)/box.height*(measure.h*32+68)-34)/32);if(i>=0&&i<measure.h){current=current===i?-1:i;render()}}
+$('next').onclick=()=>{current=Math.min(measure.h-1,current+1);render()}
+$('prev').onclick=()=>{current=Math.max(0,current-1);render()}
+$('out').onclick=()=>{zoom=Math.max(1,zoom-.5);render()}
+$('in').onclick=()=>{zoom=Math.min(5,zoom+.5);render()}
+$('zoomReset').onclick=()=>{zoom=1;render()}
+$('unfocus').onclick=()=>{chosen='';render()}
+$('all').onclick=()=>{chosen='';current=-1;zoom=1;render()}
+$('mark').onclick=()=>{
+ if(chosen&&current>=0){chosen='';render();return}
+ chosen=''
+ if(current===-1)current=rows.findIndex((_,i)=>!done.includes(i))
+ else if(done.includes(current))done=done.filter(i=>i!==current)
+ else{
+ done.push(current)
+ let i=rows.findIndex((_,i)=>i>current&&!done.includes(i))
+ current=i>=0?i:rows.findIndex((_,i)=>!done.includes(i))
+ }
+ if(current<0&&done.length===rows.length&&$('mark').textContent==='查看进度') current=0
+ remember();render()
+}
+$('reset').onclick=()=>{if(confirm('清空这张图已勾选的进度？其他款式会保留。')){done=[];current=-1;remember();render()}}
+$('print').onclick=()=>window.print()
+view()
+</script>
+</body></html>
